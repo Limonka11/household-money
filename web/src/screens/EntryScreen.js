@@ -70,21 +70,22 @@ export const EntryScreen = ({ entry, today, spentCents, lastAction, onOpenMonth,
         ${!showsLastAction && html`<${Hint} hasAmount=${hasAmount} />`}
       </section>
 
-      <section class="details">
-        <${DateField} day=${day} today=${today} onChange=${(pickedDay) => change({ pickedDay })} />
-        <input
-          class="note"
-          placeholder="Note"
-          aria-label="Note"
-          maxlength="200"
-          enterkeyhint="done"
-          value=${values.note}
-          onInput=${(event) => change({ note: event.currentTarget.value })}
-          onKeyDown=${(event) => event.key === "Enter" && event.currentTarget.blur()}
-        />
+      <section class=${`tray entry-tray ${hasAmount ? "entry-tray-ready" : ""}`}>
+        <div class="details">
+          <${DateField} day=${day} today=${today} onChange=${(pickedDay) => change({ pickedDay })} />
+          <input
+            class="note"
+            placeholder="Note"
+            aria-label="Note"
+            maxlength="200"
+            enterkeyhint="done"
+            value=${values.note}
+            onInput=${(event) => change({ note: event.currentTarget.value })}
+            onKeyDown=${(event) => event.key === "Enter" && event.currentTarget.blur()}
+          />
+        </div>
+        <${CategoryGrid} selectedName=${entry?.category} disabled=${!hasAmount} onPick=${save} />
       </section>
-
-      <${CategoryGrid} selectedName=${entry?.category} disabled=${!hasAmount} onPick=${save} />
       <${Keypad} onKey=${pressKey} />
     </main>
   `;

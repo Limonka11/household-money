@@ -12,7 +12,7 @@ function doGet() {
   return HtmlService.createHtmlOutput(
     '<body style="font:18px system-ui;display:grid;place-content:center;min-height:90vh;text-align:center">' +
       "<p>Your sheet is ready.</p>" +
-      '<a target="_top" href="' + appLink + '" style="background:#17614a;color:#fff;padding:16px 28px;border-radius:14px;text-decoration:none">Open the app</a>' +
+      '<a target="_top" href="' + appLink + '" style="background:#0077ff;color:#fff;padding:16px 28px;border-radius:14px;text-decoration:none">Open the app</a>' +
       "</body>",
   )
     .setTitle("Our money")

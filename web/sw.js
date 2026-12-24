@@ -1,7 +1,9 @@
 const CACHE = "our-money";
 const APP_FILES = [
   "./",
-  "app.css",
+  "fonts/LICENSE.txt",
+  "fonts/inter-cyrillic-opsz-normal.woff2",
+  "fonts/inter-latin-opsz-normal.woff2",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -29,6 +31,10 @@ const APP_FILES = [
   "src/screens/NameScreen.js",
   "src/sheetLink.js",
   "src/useView.js",
+  "styles/base.css",
+  "styles/entry.css",
+  "styles/month.css",
+  "styles/setup.css",
   "vendor/preact-htm.js",
   "vendor/qrcode.js",
 ];

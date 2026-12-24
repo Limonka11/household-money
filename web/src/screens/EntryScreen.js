@@ -4,6 +4,7 @@ import { CategoryGrid } from "../components/CategoryGrid.js";
 import { DateField } from "../components/DateField.js";
 import { Icon } from "../components/Icon.js";
 import { draftAfterKey, Keypad } from "../components/Keypad.js";
+import { NoteField } from "../components/NoteField.js";
 import { UndoLine } from "../components/UndoLine.js";
 import { centsFromDraft, currencySymbol, draftFromCents, EMPTY_DRAFT, formatCents, formatDraft } from "../money.js";
 
@@ -83,16 +84,7 @@ export const EntryScreen = (props) => {
       <section class=${`tray entry-tray ${hasAmount ? "entry-tray-ready" : ""}`}>
         <div class="details">
           <${DateField} day=${day} today=${today} onChange=${(pickedDay) => change({ pickedDay })} />
-          <input
-            class="note"
-            placeholder="Note"
-            aria-label="Note"
-            maxlength="200"
-            enterkeyhint="done"
-            value=${values.note}
-            onInput=${(event) => change({ note: event.currentTarget.value })}
-            onKeyDown=${(event) => event.key === "Enter" && event.currentTarget.blur()}
-          />
+          <${NoteField} note=${values.note} onChange=${(note) => change({ note })} />
         </div>
         <${CategoryGrid} selectedName=${entry?.category} disabled=${entry && !hasAmount} onPick=${pick} />
       </section>

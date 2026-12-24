@@ -4,7 +4,7 @@ import { Icon } from "./Icon.js";
 
 /** The phone's own date picker behind a label that says "Today". */
 export const DateField = ({ day, today, onChange }) => html`
-  <label class="date-field">
+  <label class="date-field card">
     <${Icon} name="calendar" />
     <span>${formatDay(day, today)}</span>
     <input

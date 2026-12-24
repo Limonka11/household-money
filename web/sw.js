@@ -18,6 +18,7 @@ const APP_FILES = [
   "src/components/Icon.js",
   "src/components/Keypad.js",
   "src/components/MonthPicker.js",
+  "src/components/NoteField.js",
   "src/components/ShareButton.js",
   "src/components/UndoLine.js",
   "src/ledger.js",

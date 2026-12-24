@@ -5,7 +5,7 @@ import { ledgerStorage, settingsStorage } from "./phoneStorage.js";
 import { currentPlace } from "./place.js";
 import { InstallScreen } from "./screens/InstallScreen.js";
 import { LinkScreen } from "./screens/LinkScreen.js";
-import { sendChangesTo, sheetLinkFrom } from "./sheetLink.js";
+import { keepInAddress, sendChangesTo, sheetLinkFrom } from "./sheetLink.js";
 
 const place = currentPlace();
 const savedSettings = settingsStorage.load();
@@ -27,7 +27,12 @@ const App = ({ installPrompt }) => {
     setSettings(changed);
   };
 
-  if (!ledger) return html`<${LinkScreen} onConnect=${(link) => changeSettings({ sheetLink: link })} />`;
+  const connect = (link) => {
+    keepInAddress(link);
+    changeSettings({ sheetLink: link });
+  };
+
+  if (!ledger) return html`<${LinkScreen} onConnect=${connect} />`;
 
   const isSetUp = person || skippedInstall;
   if (place !== "installed" && !isSetUp) {
@@ -50,6 +55,7 @@ const root = document.getElementById("app");
 const draw = (installPrompt) => render(html`<${App} installPrompt=${installPrompt} />`, root);
 
 settingsStorage.store(startingSettings);
+if (startingSettings.sheetLink) keepInAddress(startingSettings.sheetLink);
 addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   draw(event);

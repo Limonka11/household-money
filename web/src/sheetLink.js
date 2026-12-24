@@ -22,6 +22,9 @@ export const appLinkFor = (sheetLink) => {
   return appLink.href;
 };
 
+/** The scan code and iPhone home screen icons copy the address, so it always has to carry the link. */
+export const keepInAddress = (sheetLink) => history.replaceState(history.state, "", appLinkFor(sheetLink));
+
 /** A plain text body keeps the browser from sending a preflight, which Apps Script cannot answer. */
 export const sendChangesTo = (sheetLink) => async (changes) => {
   const response = await fetch(sheetLink, {

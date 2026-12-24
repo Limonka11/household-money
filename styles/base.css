@@ -1,0 +1,262 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-cyrillic-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #fafafa;
+  --card: #ffffff;
+  --tray: rgba(0, 0, 0, 0.05);
+  --pressed: rgba(0, 0, 0, 0.08);
+  --line: rgba(0, 0, 0, 0.06);
+  --ink: rgba(0, 0, 0, 0.84);
+  --quiet: #666666;
+  --faint: #808080;
+  --blue: #0077ff;
+  --blue-text: #0069e0;
+  --blue-wash: rgba(31, 141, 249, 0.1);
+  --blue-ring: rgba(31, 141, 249, 0.55);
+  --green: #00b259;
+  --red: #d92b1c;
+  --amber-wash: rgba(249, 86, 31, 0.1);
+  --hairline: 0 0 2px 0 rgba(0, 0, 0, 0.25);
+  --raised: 0 6px 20px -2.5px rgba(0, 0, 0, 0.07), 0 2px 4px -4px rgba(0, 0, 0, 0.05), 0 0 2px 0 rgba(0, 0, 0, 0.18);
+  --category: 0.58 0.17;
+  --smooth: 1;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111111;
+    --card: #1e1e1e;
+    --tray: rgba(255, 255, 255, 0.06);
+    --pressed: rgba(255, 255, 255, 0.1);
+    --line: rgba(255, 255, 255, 0.07);
+    --ink: rgba(255, 255, 255, 0.88);
+    --quiet: #a3a3a3;
+    --faint: #858585;
+    --blue-text: #4da3ff;
+    --blue-wash: rgba(31, 141, 249, 0.16);
+    --green: #1fc46f;
+    --red: #ff6a5c;
+    --amber-wash: rgba(249, 86, 31, 0.18);
+    --hairline: 0 0 0 1px rgba(255, 255, 255, 0.09);
+    --raised: 0 6px 20px -2.5px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --category: 0.74 0.14;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Browsers that can draw softer corners get them, with a larger radius to match. */
+@supports (corner-shape: superellipse(1.8)) {
+  :root {
+    --smooth: 1.6;
+  }
+
+  * {
+    corner-shape: superellipse(1.8);
+  }
+
+  .round {
+    corner-shape: round;
+  }
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font: 480 17px/1.35 "Inter", system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01", "tnum";
+  letter-spacing: -0.02em;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+b,
+strong {
+  font-weight: 560;
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  border-radius: calc(12px * var(--smooth));
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    scale 150ms var(--ease),
+    background-color 150ms ease-out;
+}
+
+button:active:enabled {
+  scale: 0.96;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-ring);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+main {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 12px);
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .solid {
+  fill: currentColor;
+}
+
+.icon .cut {
+  stroke: var(--card);
+}
+
+.category-icon .icon {
+  color: oklch(var(--category) var(--hue));
+}
+
+.tray {
+  padding: 4px;
+  border-radius: calc(20px * var(--smooth));
+  background: var(--tray);
+}
+
+.card {
+  border-radius: calc(16px * var(--smooth));
+  background: var(--card);
+  box-shadow: var(--hairline);
+}
+
+.text-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 10px;
+  font-weight: 520;
+  color: var(--blue-text);
+}
+
+.danger {
+  color: var(--red);
+}
+
+.main-button,
+.soft-button {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 22px;
+  border-radius: calc(16px * var(--smooth));
+  font-weight: 520;
+}
+
+.main-button {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.main-button:disabled {
+  background: var(--tray);
+  color: var(--quiet);
+}
+
+.soft-button {
+  background: var(--card);
+  box-shadow: var(--hairline);
+}
+
+.undo-line {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 12px;
+  border-radius: calc(14px * var(--smooth));
+  background: var(--card);
+  box-shadow: var(--raised);
+  font-weight: 520;
+  animation: arrive 350ms var(--ease);
+}
+
+.undo-line .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--green);
+}
+
+.undo-line button {
+  min-height: 44px;
+  padding: 0 16px 0 8px;
+  color: var(--blue-text);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

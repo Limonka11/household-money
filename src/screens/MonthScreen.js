@@ -7,19 +7,31 @@ import { UndoLine } from "../components/UndoLine.js";
 import { formatCents } from "../money.js";
 import { firstMonthOf, summarizeMonth } from "../monthSummary.js";
 
-const CategoryBars = ({ totals }) => html`
-  <ul class="bars">
-    ${totals.map(({ name, cents }) => {
-      const { icon, hue } = categoryNamed(name);
-      return html`
-        <li key=${name} style=${{ "--hue": hue, "--share": cents / totals[0].cents }}>
-          <${Icon} name=${icon} />
-          <span>${name}</span>
-          <strong>${formatCents(cents)}</strong>
-        </li>
-      `;
-    })}
-  </ul>
+const CategoryTotals = ({ totals }) => html`
+  <section class="tray">
+    <h2>Categories</h2>
+    <ul class="card">
+      ${totals.map(({ name, cents }) => {
+        const { icon, hue } = categoryNamed(name);
+        const style = { "--hue": hue, "--share": cents / totals[0].cents };
+        return html`
+          <li key=${name} class="category-total category-icon" style=${style}>
+            <${Icon} name=${icon} />
+            <span>${name}</span>
+            <strong>${formatCents(cents)}</strong>
+            <div class="share"></div>
+          </li>
+        `;
+      })}
+    </ul>
+  </section>
+`;
+
+const PersonTotal = ({ name, cents }) => html`
+  <li>
+    <i class="avatar round" aria-hidden="true">${name.charAt(0).toUpperCase()}</i>
+    ${name || "No name"} <b>${formatCents(cents)}</b>
+  </li>
 `;
 
 const amountLabel = (entry) => {
@@ -32,7 +44,7 @@ const EntryRow = ({ entry, onEdit }) => {
   const details = [entry.note && entry.category, entry.person].filter(Boolean).join(", ");
   return html`
     <li>
-      <button class="entry-row" style=${{ "--hue": hue }} onClick=${() => onEdit(entry)}>
+      <button class="entry-row category-icon" style=${{ "--hue": hue }} onClick=${() => onEdit(entry)}>
         <${Icon} name=${icon} />
         <span class="entry-text"><b>${entry.note || entry.category}</b><small>${details}</small></span>
         <strong>${amountLabel(entry)}</strong>
@@ -80,18 +92,18 @@ export const MonthScreen = (props) => {
           spent${receivedCents > 0 && html`<span>, ${formatCents(receivedCents)} received</span>`}
         </p>
         <ul class="people">
-          ${byPerson.map(({ name, cents }) => html`<li key=${name}>${name || "No name"} <b>${formatCents(cents)}</b></li>`)}
+          ${byPerson.map(({ name, cents }) => html`<${PersonTotal} key=${name} name=${name} cents=${cents} />`)}
         </ul>
       </section>
 
       ${days.length === 0 && html`<p class="empty">Nothing here yet.</p>`}
-      <${CategoryBars} totals=${byCategory} />
+      ${byCategory.length > 0 && html`<${CategoryTotals} totals=${byCategory} />`}
 
       ${days.map(
         ({ date, entries: dayEntries }) => html`
-          <section class="day" key=${date}>
+          <section class="tray" key=${date}>
             <h2>${formatDay(date, today)}</h2>
-            <ul>${dayEntries.map((entry) => html`<${EntryRow} key=${entry.id} entry=${entry} onEdit=${onEdit} />`)}</ul>
+            <ul class="card">${dayEntries.map((entry) => html`<${EntryRow} key=${entry.id} entry=${entry} onEdit=${onEdit} />`)}</ul>
           </section>
         `,
       )}

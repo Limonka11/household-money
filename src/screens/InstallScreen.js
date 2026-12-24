@@ -2,7 +2,7 @@ import { html, useEffect, useState } from "../../vendor/preact-htm.js";
 import { Icon } from "../components/Icon.js";
 
 const IphoneSteps = () => html`
-  <ol>
+  <ol class="card">
     <li>Tap <b>Share</b> <${Icon} name="share" /> in Safari. It may be under <b>•••</b></li>
     <li>Tap <b>Add to Home Screen</b></li>
     <li>Open <b>Our money</b> from your home screen</li>
@@ -14,7 +14,7 @@ const AndroidSteps = ({ installPrompt }) => {
     return html`<button class="main-button" onClick=${() => installPrompt.prompt()}>Add to home screen</button>`;
   }
   return html`
-    <ol>
+    <ol class="card">
       <li>Tap <b>⋮</b> in Chrome</li>
       <li>Tap <b>Add to Home screen</b></li>
       <li>Open <b>Our money</b> from your home screen</li>

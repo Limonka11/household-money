@@ -8,7 +8,7 @@ export const CategoryGrid = ({ selectedName, disabled, onPick }) => html`
       ({ name, icon, hue }) => html`
         <button
           key=${name}
-          class="category"
+          class="category category-icon card"
           style=${{ "--hue": hue }}
           aria-pressed=${name === selectedName}
           disabled=${disabled}

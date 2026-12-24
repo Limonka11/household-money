@@ -1,9 +1,10 @@
 .entry-screen {
+  --space: 10px;
   height: 100dvh;
   max-height: 860px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
 }
 
 .entry-header {
@@ -37,7 +38,7 @@
 
 .amount-area {
   flex: 1;
-  min-height: 104px;
+  min-height: 114px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -79,7 +80,9 @@
 .entry-tray {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
+  gap: var(--space);
+  padding: var(--space);
+  border-radius: calc(24px * var(--smooth));
   transition:
     background-color 250ms var(--ease),
     box-shadow 250ms var(--ease);
@@ -91,20 +94,31 @@
   box-shadow: 0 0 0 2px var(--blue-ring);
 }
 
+/* Same three columns as the categories below: one for the date, two for the note. */
 .details {
-  display: flex;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
 }
 
 .date-field,
 .note-field {
   position: relative;
-  height: 44px;
+  height: 48px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 12px;
   white-space: nowrap;
+}
+
+.date-field {
+  justify-content: center;
+}
+
+.date-field-picked {
+  font-size: 15px;
+  font-weight: 520;
+  color: var(--blue-text);
 }
 
 .date-field .icon,
@@ -126,8 +140,8 @@
 }
 
 .note-field {
-  flex: 1;
-  min-width: 0;
+  grid-column: span 2;
+  padding: 0 14px;
   cursor: text;
 }
 
@@ -150,7 +164,7 @@
 }
 
 .categories {
-  gap: 4px;
+  gap: var(--space);
 }
 
 .category {
@@ -191,8 +205,47 @@
   background: var(--tray);
 }
 
+@media (max-width: 350px) {
+  .entry-screen {
+    --space: 6px;
+    padding-inline: 10px;
+  }
+
+  .date-field-picked {
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 780px) {
+  .entry-screen {
+    gap: 10px;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
+  }
+
+  .keypad button {
+    height: clamp(44px, 7dvh, 54px);
+  }
+}
+
+@media (max-height: 700px) {
+  .entry-screen {
+    --space: 8px;
+    gap: 8px;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+  }
+
+  .date-field,
+  .note-field {
+    height: 44px;
+  }
+}
+
 /* A small phone with the browser's bars showing. */
 @media (max-height: 600px) {
+  .entry-screen {
+    --space: 4px;
+  }
+
   .amount-area {
     min-height: 92px;
     gap: 0;

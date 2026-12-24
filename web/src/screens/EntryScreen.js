@@ -31,11 +31,15 @@ const EditHeader = ({ onCancel, onDelete }) => html`
 
 const Hint = ({ hasAmount }) => {
   if (hasAmount) return html`<p class="hint hint-ready">Tap a category to save</p>`;
-  return html`<p class="hint">Type an amount</p>`;
+  return html`<p class="hint">Type an amount, or open a category</p>`;
 };
 
+const DOUBLE_TAP_MS = 500;
+
 /** One screen for adding and editing. Picking a category saves, so there is no save button. */
-export const EntryScreen = ({ entry, today, spentCents, lastAction, onOpenMonth, onCancel, onSave, onDelete }) => {
+export const EntryScreen = (props) => {
+  const { entry, today, spentCents, lastAction, onOpenMonth, onOpenCategory, onCancel, onSave, onDelete } = props;
+  const [shownAt] = useState(() => performance.now());
   const [values, setValues] = useState(() => startingValues(entry));
   const day = values.pickedDay ?? today;
   const amountCents = centsFromDraft(values.draft);
@@ -56,6 +60,12 @@ export const EntryScreen = ({ entry, today, spentCents, lastAction, onOpenMonth,
 
   const save = (category) =>
     onSave({ category, amountCents, date: day, note: values.note.trim() });
+
+  const pick = (category) => {
+    if (hasAmount) return save(category);
+    // The second tap of a double tap on "save" lands on a fresh, empty screen.
+    if (performance.now() - shownAt > DOUBLE_TAP_MS) onOpenCategory(category);
+  };
 
   return html`
     <main class="entry-screen">
@@ -84,7 +94,7 @@ export const EntryScreen = ({ entry, today, spentCents, lastAction, onOpenMonth,
             onKeyDown=${(event) => event.key === "Enter" && event.currentTarget.blur()}
           />
         </div>
-        <${CategoryGrid} selectedName=${entry?.category} disabled=${!hasAmount} onPick=${save} />
+        <${CategoryGrid} selectedName=${entry?.category} disabled=${entry && !hasAmount} onPick=${pick} />
       </section>
       <${Keypad} onKey=${pressKey} />
     </main>

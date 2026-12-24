@@ -18,6 +18,7 @@ export const LinkScreen = ({ onConnect }) => {
         aria-invalid=${isWrong}
         value=${appLink}
         onInput=${(event) => setAppLink(event.currentTarget.value.trim())}
+        onKeyDown=${(event) => event.key === "Enter" && sheetLink && onConnect(sheetLink)}
       />
       ${isWrong && html`<p class="problem">This link is incomplete. Copy the whole link and paste it again.</p>`}
       <button class="main-button" disabled=${!sheetLink} onClick=${() => onConnect(sheetLink)}>Continue</button>

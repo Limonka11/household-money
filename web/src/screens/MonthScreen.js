@@ -1,13 +1,14 @@
 import { html } from "../../vendor/preact-htm.js";
-import { formatDay, formatMonth, monthOf, shiftMonth } from "../calendar.js";
-import { categoryNamed, INCOME } from "../categories.js";
+import { categoryNamed } from "../categories.js";
+import { DayList } from "../components/DayList.js";
 import { Icon } from "../components/Icon.js";
+import { MonthPicker } from "../components/MonthPicker.js";
 import { ShareButton } from "../components/ShareButton.js";
 import { UndoLine } from "../components/UndoLine.js";
 import { formatCents } from "../money.js";
-import { firstMonthOf, summarizeMonth } from "../monthSummary.js";
+import { summarizeMonth } from "../monthSummary.js";
 
-const CategoryTotals = ({ totals }) => html`
+const CategoryTotals = ({ totals, onOpenCategory }) => html`
   <section class="tray">
     <h2>Categories</h2>
     <ul class="card">
@@ -15,11 +16,14 @@ const CategoryTotals = ({ totals }) => html`
         const { icon, hue } = categoryNamed(name);
         const style = { "--hue": hue, "--share": cents / totals[0].cents };
         return html`
-          <li key=${name} class="category-total category-icon" style=${style}>
-            <${Icon} name=${icon} />
-            <span>${name}</span>
-            <strong>${formatCents(cents)}</strong>
-            <div class="share"></div>
+          <li key=${name}>
+            <button class="category-total category-icon" style=${style} onClick=${() => onOpenCategory(name)}>
+              <${Icon} name=${icon} />
+              <span>${name}</span>
+              <strong>${formatCents(cents)}</strong>
+              <${Icon} name="right" />
+              <div class="share"></div>
+            </button>
           </li>
         `;
       })}
@@ -34,53 +38,15 @@ const PersonTotal = ({ name, cents }) => html`
   </li>
 `;
 
-const amountLabel = (entry) => {
-  if (entry.category === INCOME) return `+${formatCents(entry.amountCents)}`;
-  return formatCents(entry.amountCents);
-};
-
-const EntryRow = ({ entry, onEdit }) => {
-  const { icon, hue } = categoryNamed(entry.category);
-  const details = [entry.note && entry.category, entry.person].filter(Boolean).join(", ");
-  return html`
-    <li>
-      <button class="entry-row category-icon" style=${{ "--hue": hue }} onClick=${() => onEdit(entry)}>
-        <${Icon} name=${icon} />
-        <span class="entry-text"><b>${entry.note || entry.category}</b><small>${details}</small></span>
-        <strong>${amountLabel(entry)}</strong>
-      </button>
-    </li>
-  `;
-};
-
 export const MonthScreen = (props) => {
-  const { entries, month, today, person, sheetLink, syncNotice, lastAction, onBack, onChangeMonth, onEdit } = props;
-  const currentMonth = monthOf(today);
+  const { entries, month, today, person, sheetLink, syncNotice, lastAction, onBack, onChangeMonth, onOpenCategory, onEdit } = props;
   const { spentCents, receivedCents, byCategory, byPerson, days } = summarizeMonth(entries, month);
 
   return html`
     <main class="month-screen">
       <header class="month-header">
         <button class="text-button" onClick=${onBack}><${Icon} name="left" />Add</button>
-        <nav aria-label="Month">
-          <button
-            class="round-button"
-            aria-label="Previous month"
-            disabled=${month <= firstMonthOf(entries, currentMonth)}
-            onClick=${() => onChangeMonth(shiftMonth(month, -1))}
-          >
-            <${Icon} name="left" />
-          </button>
-          <h1>${formatMonth(month)}</h1>
-          <button
-            class="round-button"
-            aria-label="Next month"
-            disabled=${month >= currentMonth}
-            onClick=${() => onChangeMonth(shiftMonth(month, 1))}
-          >
-            <${Icon} name="right" />
-          </button>
-        </nav>
+        <${MonthPicker} entries=${entries} month=${month} today=${today} onChangeMonth=${onChangeMonth} />
       </header>
 
       ${syncNotice && html`<p class="sync-notice" role="status">${syncNotice}</p>`}
@@ -97,16 +63,9 @@ export const MonthScreen = (props) => {
       </section>
 
       ${days.length === 0 && html`<p class="empty">Nothing here yet.</p>`}
-      ${byCategory.length > 0 && html`<${CategoryTotals} totals=${byCategory} />`}
+      ${byCategory.length > 0 && html`<${CategoryTotals} totals=${byCategory} onOpenCategory=${onOpenCategory} />`}
 
-      ${days.map(
-        ({ date, entries: dayEntries }) => html`
-          <section class="tray" key=${date}>
-            <h2>${formatDay(date, today)}</h2>
-            <ul class="card">${dayEntries.map((entry) => html`<${EntryRow} key=${entry.id} entry=${entry} onEdit=${onEdit} />`)}</ul>
-          </section>
-        `,
-      )}
+      <${DayList} days=${days} today=${today} onEdit=${onEdit} />
 
       <footer>
         <${ShareButton} sheetLink=${sheetLink} />

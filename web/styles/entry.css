@@ -75,8 +75,10 @@
   font-weight: 520;
 }
 
+/* minmax(0, ...) stops a wide note field from pushing the boxes out of the tray. */
 .entry-tray {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   transition:
     background-color 250ms var(--ease),
@@ -126,6 +128,7 @@
 
 .note {
   flex: 1;
+  width: 0;
   min-width: 0;
   padding: 0 12px;
 }
@@ -138,7 +141,7 @@
 .categories,
 .keypad {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .categories {
@@ -181,4 +184,24 @@
 
 .keypad button:active {
   background: var(--tray);
+}
+
+/* A small phone with the browser's bars showing. */
+@media (max-height: 600px) {
+  .amount-area {
+    min-height: 92px;
+    gap: 0;
+  }
+
+  .amount {
+    font-size: 42px;
+  }
+
+  .category {
+    height: 48px;
+  }
+
+  .keypad button {
+    height: 42px;
+  }
 }

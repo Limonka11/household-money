@@ -1,8 +1,9 @@
 import { html, useEffect, useState } from "../vendor/preact-htm.js";
-import { dayOf, monthOf } from "./calendar.js";
+import { dayOf, formatMonthName, monthOf } from "./calendar.js";
 import { deleteChange, saveChange } from "./ledger.js";
 import { formatCents } from "./money.js";
 import { summarizeMonth } from "./monthSummary.js";
+import { CategoryScreen } from "./screens/CategoryScreen.js";
 import { EntryScreen } from "./screens/EntryScreen.js";
 import { MonthScreen } from "./screens/MonthScreen.js";
 import { NameScreen } from "./screens/NameScreen.js";
@@ -90,6 +91,7 @@ export const HouseholdApp = ({ ledger, sheetLink, person, onChoosePerson }) => {
         spentCents=${summarizeMonth(entries, monthOf(today)).spentCents}
         lastAction=${lastAction}
         onOpenMonth=${() => openFresh({ screen: "month", month: monthOf(today) })}
+        onOpenCategory=${(name) => openFresh({ screen: "category", name, month: monthOf(today), backLabel: "Add" })}
         onSave=${add}
       />`;
     case "edit":
@@ -112,6 +114,20 @@ export const HouseholdApp = ({ ledger, sheetLink, person, onChoosePerson }) => {
         lastAction=${lastAction}
         onBack=${backFresh}
         onChangeMonth=${(month) => replace({ screen: "month", month })}
+        onOpenCategory=${(name) =>
+          openFresh({ screen: "category", name, month: view.month, backLabel: formatMonthName(view.month) })}
+        onEdit=${(entry) => openFresh({ screen: "edit", entry })}
+      />`;
+    case "category":
+      return html`<${CategoryScreen}
+        entries=${entries}
+        name=${view.name}
+        month=${view.month}
+        today=${today}
+        backLabel=${view.backLabel}
+        lastAction=${lastAction}
+        onBack=${backFresh}
+        onChangeMonth=${(month) => replace({ ...view, month })}
         onEdit=${(entry) => openFresh({ screen: "edit", entry })}
       />`;
     default:

@@ -15,6 +15,7 @@ const SHAPES = {
   left: html`<path d="m15 18-6-6 6-6" />`,
   right: html`<path d="m9 18 6-6-6-6" />`,
   calendar: html`<rect class="solid" width="18" height="18" x="3" y="4" rx="3" /><path d="M8 2v4M16 2v4" /><path class="cut" d="M7 10h10" />`,
+  pencil: html`<path class="solid" d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path class="cut" d="m14.5 5.5 4 4" />`,
   share: html`<path d="M12 2v13M16 6l-4-4-4 4M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />`,
   check: html`<circle class="solid" cx="12" cy="12" r="10" /><path class="cut" d="m7.5 12.3 3 3 6-6.3" />`,
 };
